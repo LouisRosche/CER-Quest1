@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CER Quest: Detective Academy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #2d3748;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            color: #2d3748;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+
+        .learning-target {
+            background: linear-gradient(135deg, #f0f8ff, #f0fdf4);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            margin-top: 20px;
+        }
+
+        .learning-target strong {
+            color: #667eea;
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .stat-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: #f8f9fa;
+            border-radius: 25px;
+            font-weight: 600;
+        }
+
+        .stat-badge .icon {
+            font-size: 1.5em;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 35px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .progress-text {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            line-height: 35px;
+            color: #2d3748;
+            font-weight: 600;
+        }
+
+        /* Case Selection */
+        .case-selection {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .case-selection h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2d3748;
+            font-size: 2em;
+        }
+
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .case-card {
+            background: linear-gradient(135deg, #f8f9fa, white);
+            border-radius: 15px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            text-align: center;
+            position: relative;
+            min-height: 200px;
+        }
+
+        .case-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .case-card.active {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #f0f3ff, white);
+        }
+
+        .case-card .icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .case-card h3 {
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+
+        .case-card .difficulty {
+            color: #718096;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .case-card .description {
+            color: #4a5568;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .case-card.completed::after {
+            content: "✅ Completed";
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #48bb78;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        /* Investigation Area */
+        .investigation-area {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .investigation-area.active {
+            display: block;
+        }
+
+        .case-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .case-header h2 {
+            color: #2d3748;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .case-question {
+            background: linear-gradient(135deg, #f0f3ff, #f0f8ff);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+
+        .case-question h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .case-question p {
+            color: #2d3748;
+            font-size: 1.2em;
+            font-weight: 500;
+        }
+
+        /* Evidence Display - FIXED SIZE */
+        .evidence-display {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .evidence-image {
+            max-width: 100%;
+            width: 800px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        /* CER Input Sections */
+        .cer-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 5px solid;
+            position: relative;
+        }
+
+        .cer-claim { border-left-color: #3498db; }
+        .cer-evidence { border-left-color: #2ecc71; }
+        .cer-reasoning { border-left-color: #f39c12; }
+        .cer-rebuttal { border-left-color: #e74c3c; }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .cer-claim .section-number { background: #3498db; }
+        .cer-evidence .section-number { background: #2ecc71; }
+        .cer-reasoning .section-number { background: #f39c12; }
+        .cer-rebuttal .section-number { background: #e74c3c; }
+
+        .section-info h3 {
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        .section-info p {
+            color: #718096;
+            font-size: 0.9em;
+        }
+
+        .check-mark {
+            width: 35px;
+            height: 35px;
+            border: 3px solid #cbd5e0;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .check-mark.complete {
+            background: #48bb78;
+            border-color: #48bb78;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .check-mark.complete::after {
+            content: "✓";
+            color: white;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        /* Hint Box */
+        .hint-box {
+            background: #fef5e7;
+            border: 2px solid #f39c12;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .hint-box.show {
+            display: block;
+        }
+
+        .hint-box p {
+            color: #7d6608;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        /* Text Areas */
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1.05em;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        textarea.valid {
+            border-color: #48bb78;
+            background: #f0fdf4;
+        }
+
+        .char-counter {
+            text-align: right;
+            margin-top: 5px;
+            color: #718096;
+            font-size: 0.85em;
+        }
+
+        .hint-button {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .hint-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.3);
+        }
+
+        /* Submit Button */
+        .submit-section {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .submit-button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 20px 60px;
+            border-radius: 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Results Section */
+        .results-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .results-section.show {
+            display: block;
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .results-header h2 {
+            color: #2d3748;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .score-cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .score-card {
+            background: linear-gradient(135deg, #f0f3ff, white);
+            padding: 20px 30px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 150px;
+            border: 2px solid #667eea;
+        }
+
+        .score-card .value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .score-card .label {
+            color: #718096;
+            margin-top: 5px;
+        }
+
+        /* Comparison Layout - FIXED RESPONSIVE */
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+            max-width: 100%;
+            overflow: hidden;
+        }
+
+        .answer-column {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            min-width: 0; /* Prevent grid blowout */
+            overflow: hidden;
+        }
+
+        .answer-column h3 {
+            color: #2d3748;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+            text-align: center;
+            font-size: 1.2em;
+        }
+
+        .answer-box {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        .answer-box.claim { border-left-color: #3498db; }
+        .answer-box.evidence { border-left-color: #2ecc71; }
+        .answer-box.reasoning { border-left-color: #f39c12; }
+        .answer-box.rebuttal { border-left-color: #e74c3c; }
+
+        .answer-box h4 {
+            color: #4a5568;
+            font-size: 0.85em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .answer-box p {
+            color: #2d3748;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 0.95em;
+        }
+
+        /* Canvas Submission Section */
+        .submission-section {
+            background: linear-gradient(135deg, #e6f2ff, #f0f8ff);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            border: 2px solid #3498db;
+        }
+
+        .submission-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .submission-header h3 {
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .submission-header p {
+            color: #718096;
+            font-size: 0.95em;
+        }
+
+        .submission-code {
+            background: white;
+            border: 2px dashed #3498db;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .submission-code-value {
+            font-family: monospace;
+            font-size: 1.5em;
+            color: #3498db;
+            font-weight: bold;
+            letter-spacing: 2px;
+            user-select: all;
+        }
+
+        .submission-timestamp {
+            color: #718096;
+            font-size: 0.85em;
+            margin-top: 10px;
+        }
+
+        .submission-report {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #e2e8f0;
+            font-family: monospace;
+            font-size: 0.9em;
+            white-space: pre-wrap;
+            user-select: text;
+        }
+
+        .submission-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .submission-button {
+            padding: 12px 30px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-copy {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+        }
+
+        .btn-email {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+        }
+
+        .submission-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .copy-success {
+            color: #27ae60;
+            font-weight: 600;
+            display: none;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .copy-success.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .action-button {
+            padding: 12px 30px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .btn-retry { background: linear-gradient(135deg, #f39c12, #e67e22); }
+        .btn-next { background: linear-gradient(135deg, #2ecc71, #27ae60); }
+        .btn-close { background: linear-gradient(135deg, #95a5a6, #7f8c8d); }
+
+        .action-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Tutorial Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 700px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: #cbd5e0;
+            transform: rotate(90deg);
+        }
+
+        .modal h2 {
+            color: #2d3748;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .tutorial-step {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .tutorial-step h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .tutorial-step p {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        /* Tutorial Button */
+        .tutorial-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .tutorial-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Auto-save indicator */
+        .autosave-indicator {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            display: none;
+            z-index: 100;
+        }
+
+        .autosave-indicator.show {
+            display: block;
+            animation: fadeInOut 2s ease;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: -400px;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: right 0.5s ease;
+            z-index: 2000;
+            max-width: 350px;
+        }
+
+        .toast.show {
+            right: 20px;
+        }
+
+        .toast-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .toast-icon {
+            font-size: 2em;
+        }
+
+        .toast-title {
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .toast-message {
+            color: #718096;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .cases-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-container {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .score-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .evidence-image {
+                width: 100%;
+            }
+
+            .submission-actions {
+                flex-direction: column;
+            }
+
+            .submission-button {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .stats-row {
+                justify-content: center;
+            }
+
+            .answer-column {
+                padding: 15px;
+            }
+
+            .answer-box {
+                padding: 10px;
+            }
+
+            .evidence-display {
+                min-height: 250px;
+            }
+
+            #evidence-canvas {
+                max-width: 100%;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🔍 CER Quest: Detective Academy</h1>
+            <p>Master the Art of Scientific Argumentation</p>
+            <div class="learning-target">
+                <p><strong>Learning Target:</strong> I can construct and defend an argument using claims, evidence, and reasoning.</p>
+            </div>
+        </div>
+
+        <!-- Progress Section -->
+        <div class="progress-section">
+            <div class="stats-row">
+                <div class="stat-badge">
+                    <span class="icon">⭐</span>
+                    <span>Level <span id="level">1</span></span>
+                </div>
+                <div class="stat-badge">
+                    <span class="icon">✨</span>
+                    <span id="xp">0 XP</span>
+                </div>
+                <div class="stat-badge">
+                    <span class="icon">🔥</span>
+                    <span id="streak">0 Streak</span>
+                </div>
+                <div class="stat-badge">
+                    <span class="icon">🏆</span>
+                    <span id="completed">0/2 Cases</span>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+                <div class="progress-text" id="progress-text">0 / 100 XP to Next Level</div>
+            </div>
+        </div>
+
+        <!-- Case Selection -->
+        <div class="case-selection">
+            <h2>Select Your Case</h2>
+            <div class="cases-grid" id="cases-grid"></div>
+        </div>
+
+        <!-- Investigation Area -->
+        <div class="investigation-area" id="investigation">
+            <div class="case-header">
+                <h2 id="case-title">Investigation in Progress</h2>
+            </div>
+
+            <div class="case-question">
+                <h3>🎯 Investigation Question:</h3>
+                <p id="case-question-text"></p>
+            </div>
+
+            <div class="evidence-display">
+                <canvas id="evidence-canvas" class="evidence-image"></canvas>
+            </div>
+
+            <!-- CER Input Sections -->
+            <div class="cer-section cer-claim">
+                <div class="section-header">
+                    <div class="section-title">
+                        <div class="section-number">1</div>
+                        <div class="section-info">
+                            <h3>CLAIM</h3>
+                            <p>Answer the question with a clear statement</p>
+                        </div>
+                    </div>
+                    <div class="check-mark" id="claim-check"></div>
+                </div>
+                
+                <div class="hint-box" id="claim-hint">
+                    <p>💡 <strong>Hint:</strong> Your claim should directly answer the investigation question. Be specific and definitive. Start with what is happening and why. Avoid words like "maybe" or "I think".</p>
+                </div>
+                
+                <textarea id="claim-input" placeholder="State what is happening and why..." maxlength="200"></textarea>
+                <div class="char-counter"><span id="claim-count">0</span> / 200</div>
+                
+                <button class="hint-button" onclick="toggleHint('claim')">💡 Show Hint</button>
+            </div>
+
+            <div class="cer-section cer-evidence">
+                <div class="section-header">
+                    <div class="section-title">
+                        <div class="section-number">2</div>
+                        <div class="section-info">
+                            <h3>EVIDENCE</h3>
+                            <p>List specific observations from the image</p>
+                        </div>
+                    </div>
+                    <div class="check-mark" id="evidence-check"></div>
+                </div>
+                
+                <div class="hint-box" id="evidence-hint">
+                    <p>💡 <strong>Hint:</strong> Provide at least 3 specific observations from what you see. Number each piece of evidence. Focus on measurable, observable facts, not interpretations.</p>
+                </div>
+                
+                <textarea id="evidence-input" placeholder="1. I observe that...
+2. The image shows...
+3. I can see..." rows="5" maxlength="400"></textarea>
+                <div class="char-counter"><span id="evidence-count">0</span> / 400</div>
+                
+                <button class="hint-button" onclick="toggleHint('evidence')">💡 Show Hint</button>
+            </div>
+
+            <div class="cer-section cer-reasoning">
+                <div class="section-header">
+                    <div class="section-title">
+                        <div class="section-number">3</div>
+                        <div class="section-info">
+                            <h3>REASONING</h3>
+                            <p>Connect your evidence to your claim using science</p>
+                        </div>
+                    </div>
+                    <div class="check-mark" id="reasoning-check"></div>
+                </div>
+                
+                <div class="hint-box" id="reasoning-hint">
+                    <p>💡 <strong>Hint:</strong> Use the structure: "This evidence supports my claim BECAUSE [explain the science]... THEREFORE [connect back to claim]." Include scientific principles or concepts.</p>
+                </div>
+                
+                <textarea id="reasoning-input" placeholder="This evidence supports my claim BECAUSE..." maxlength="300"></textarea>
+                <div class="char-counter"><span id="reasoning-count">0</span> / 300</div>
+                
+                <button class="hint-button" onclick="toggleHint('reasoning')">💡 Show Hint</button>
+            </div>
+
+            <div class="cer-section cer-rebuttal">
+                <div class="section-header">
+                    <div class="section-title">
+                        <div class="section-number">⭐</div>
+                        <div class="section-info">
+                            <h3>REBUTTAL (Bonus +25 XP)</h3>
+                            <p>Address alternative explanations</p>
+                        </div>
+                    </div>
+                    <div class="check-mark" id="rebuttal-check"></div>
+                </div>
+                
+                <div class="hint-box" id="rebuttal-hint">
+                    <p>💡 <strong>Hint:</strong> Consider what someone else might argue and explain why your explanation is better. Use: "While someone might argue... the evidence shows..."</p>
+                </div>
+                
+                <textarea id="rebuttal-input" placeholder="While someone might argue that... the evidence clearly shows..." maxlength="200"></textarea>
+                <div class="char-counter"><span id="rebuttal-count">0</span> / 200</div>
+                
+                <button class="hint-button" onclick="toggleHint('rebuttal')">💡 Show Hint</button>
+            </div>
+
+            <div class="submit-section">
+                <button class="submit-button" onclick="submitInvestigation()">
+                    🎯 Submit Investigation
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section" id="results">
+            <div class="results-header">
+                <h2>🎉 Investigation Complete!</h2>
+                <div class="score-cards">
+                    <div class="score-card">
+                        <div class="value" id="points">0</div>
+                        <div class="label">Points</div>
+                    </div>
+                    <div class="score-card">
+                        <div class="value" id="xp-earned">0</div>
+                        <div class="label">XP Earned</div>
+                    </div>
+                    <div class="score-card">
+                        <div class="value" id="accuracy">0%</div>
+                        <div class="label">Accuracy</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comparison-container">
+                <div class="answer-column">
+                    <h3>👤 Your Investigation</h3>
+                    
+                    <div class="answer-box claim">
+                        <h4>Claim</h4>
+                        <p id="your-claim"></p>
+                    </div>
+                    
+                    <div class="answer-box evidence">
+                        <h4>Evidence</h4>
+                        <p id="your-evidence"></p>
+                    </div>
+                    
+                    <div class="answer-box reasoning">
+                        <h4>Reasoning</h4>
+                        <p id="your-reasoning"></p>
+                    </div>
+                    
+                    <div class="answer-box rebuttal" id="your-rebuttal-box" style="display: none;">
+                        <h4>Rebuttal</h4>
+                        <p id="your-rebuttal"></p>
+                    </div>
+                </div>
+
+                <div class="answer-column">
+                    <h3>🎓 Expert Analysis</h3>
+                    
+                    <div class="answer-box claim">
+                        <h4>Claim</h4>
+                        <p id="expert-claim"></p>
+                    </div>
+                    
+                    <div class="answer-box evidence">
+                        <h4>Evidence</h4>
+                        <p id="expert-evidence"></p>
+                    </div>
+                    
+                    <div class="answer-box reasoning">
+                        <h4>Reasoning</h4>
+                        <p id="expert-reasoning"></p>
+                    </div>
+                    
+                    <div class="answer-box rebuttal">
+                        <h4>Rebuttal</h4>
+                        <p id="expert-rebuttal"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="action-button btn-retry" onclick="retryCase()">🔄 Try Again</button>
+                <button class="action-button btn-close" onclick="closeCase()">📚 Back to Cases</button>
+                <button class="action-button btn-next" onclick="nextCase()">➡️ Next Case</button>
+            </div>
+
+            <!-- Canvas Submission Section -->
+            <div class="submission-section">
+                <div class="submission-header">
+                    <h3>📝 Submit to Canvas</h3>
+                    <p>Copy your work below and paste it into your Canvas assignment</p>
+                </div>
+                
+                <div class="submission-code">
+                    <div class="submission-code-value" id="submission-code">CER-0000-XXX</div>
+                    <div class="submission-timestamp" id="submission-time">Completed: Loading...</div>
+                </div>
+                
+                <div class="submission-report" id="submission-report">
+                    Loading submission report...
+                </div>
+                
+                <div class="submission-actions">
+                    <button class="submission-button btn-copy" onclick="copyToClipboard()">
+                        📋 Copy Report
+                    </button>
+                    <button class="submission-button btn-download" onclick="downloadReport()">
+                        💾 Download TXT
+                    </button>
+                    <button class="submission-button btn-email" onclick="emailToSelf()">
+                        ✉️ Email to Self
+                    </button>
+                </div>
+                
+                <div class="copy-success" id="copy-success">
+                    ✅ Report copied to clipboard! Paste it in Canvas now.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tutorial Button -->
+    <button class="tutorial-btn" onclick="showTutorial()">❓</button>
+
+    <!-- Autosave Indicator -->
+    <div class="autosave-indicator" id="autosave-indicator">
+        ✅ Draft saved
+    </div>
+
+    <!-- Tutorial Modal -->
+    <div class="modal" id="tutorial-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeTutorial()">×</button>
+            
+            <h2>🎓 How to Master CER</h2>
+            
+            <div class="tutorial-step">
+                <h3>Step 1: Choose Your Case</h3>
+                <p>Select one of the mystery cases to investigate. Each case presents a scientific phenomenon that needs explanation.</p>
+            </div>
+            
+            <div class="tutorial-step">
+                <h3>Step 2: Examine the Evidence</h3>
+                <p>Carefully study the image provided. Look for specific details, patterns, and observable facts that will support your explanation.</p>
+            </div>
+            
+            <div class="tutorial-step">
+                <h3>Step 3: Make Your CLAIM</h3>
+                <p>Answer the investigation question directly. Your claim should be a clear, definitive statement about what's happening and why. Avoid uncertain language.</p>
+            </div>
+            
+            <div class="tutorial-step">
+                <h3>Step 4: Provide EVIDENCE</h3>
+                <p>List at least 3 specific observations from the image. Number each piece of evidence and focus on what you can actually see, not interpretations.</p>
+            </div>
+            
+            <div class="tutorial-step">
+                <h3>Step 5: Explain Your REASONING</h3>
+                <p>Connect your evidence to your claim using scientific principles. Use the structure: "BECAUSE [science concept]... THEREFORE [connection to claim]"</p>
+            </div>
+            
+            <div class="tutorial-step">
+                <h3>Step 6: Add a REBUTTAL (Bonus!)</h3>
+                <p>For extra points, address alternative explanations. Consider what someone else might argue and explain why your explanation is better based on the evidence.</p>
+            </div>
+            
+            <div class="tutorial-step">
+                <h3>📊 Scoring System</h3>
+                <p><strong>Claim:</strong> 25 points<br>
+                <strong>Evidence:</strong> 30 points<br>
+                <strong>Reasoning:</strong> 35 points<br>
+                <strong>Rebuttal:</strong> 25 bonus points<br>
+                <br>
+                Earn XP to level up and unlock achievements!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Achievement Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-header">
+            <span class="toast-icon" id="toast-icon">🏆</span>
+            <span class="toast-title" id="toast-title">Achievement!</span>
+        </div>
+        <div class="toast-message" id="toast-message">Great work!</div>
+    </div>
+
+    <script>
+        // Game State
+        let gameState = {
+            currentCase: null,
+            level: 1,
+            xp: 0,
+            streak: 0,
+            completedCases: [],
+            totalCases: 2
+        };
+
+        // Case Data with Canvas-drawn Evidence
+        const cases = {
+            beginner: {
+                id: 'beginner',
+                title: 'The Bending Plant Mystery',
+                icon: '🌱',
+                difficulty: '⭐ Beginner',
+                description: 'A plant on a windowsill shows unusual growth patterns',
+                question: 'Why is the plant bending in this specific direction?',
+                drawEvidence: function(ctx, width, height) {
+                    // Clear canvas
+                    ctx.fillStyle = '#f0f8ff';
+                    ctx.fillRect(0, 0, width, height);
+                    
+                    // Draw window frame
+                    ctx.fillStyle = '#8B4513';
+                    ctx.fillRect(width - 220, 50, 200, 300);
+                    
+                    // Draw window panes
+                    ctx.fillStyle = '#87CEEB';
+                    ctx.fillRect(width - 210, 60, 85, 135);
+                    ctx.fillRect(width - 115, 60, 85, 135);
+                    ctx.fillRect(width - 210, 205, 85, 135);
+                    ctx.fillRect(width - 115, 205, 85, 135);
+                    
+                    // Draw sun outside window
+                    ctx.fillStyle = '#FFD700';
+                    ctx.beginPath();
+                    ctx.arc(width - 100, 120, 40, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    // Sun rays
+                    ctx.strokeStyle = '#FFD700';
+                    ctx.lineWidth = 3;
+                    for (let i = 0; i < 8; i++) {
+                        const angle = (i * Math.PI) / 4;
+                        ctx.beginPath();
+                        ctx.moveTo(width - 100 + Math.cos(angle) * 50, 120 + Math.sin(angle) * 50);
+                        ctx.lineTo(width - 100 + Math.cos(angle) * 70, 120 + Math.sin(angle) * 70);
+                        ctx.stroke();
+                    }
+                    
+                    // Draw pot
+                    ctx.fillStyle = '#8B4513';
+                    ctx.beginPath();
+                    ctx.moveTo(200, 300);
+                    ctx.lineTo(180, 380);
+                    ctx.lineTo(320, 380);
+                    ctx.lineTo(300, 300);
+                    ctx.closePath();
+                    ctx.fill();
+                    
+                    // Draw soil
+                    ctx.fillStyle = '#654321';
+                    ctx.fillRect(195, 300, 90, 20);
+                    
+                    // Draw bent stem
+                    ctx.strokeStyle = '#228B22';
+                    ctx.lineWidth = 8;
+                    ctx.beginPath();
+                    ctx.moveTo(240, 300);
+                    ctx.quadraticCurveTo(240, 200, width - 250, 150);
+                    ctx.stroke();
+                    
+                    // Draw leaves facing window
+                    ctx.fillStyle = '#32CD32';
+                    for (let i = 0; i < 3; i++) {
+                        ctx.save();
+                        ctx.translate(width - 300 + i * 30, 180 - i * 20);
+                        ctx.rotate(-Math.PI / 6);
+                        ctx.beginPath();
+                        ctx.ellipse(0, 0, 25, 15, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                    
+                    // Add labels
+                    ctx.fillStyle = '#333';
+                    ctx.font = '14px Arial';
+                    ctx.fillText('Window', width - 180, 40);
+                    ctx.fillText('Plant Pot', 220, 400);
+                    ctx.fillText('Bent Stem →', 150, 200);
+                    
+                    // Add arrow showing direction
+                    ctx.strokeStyle = '#FF0000';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(300, 200);
+                    ctx.lineTo(width - 280, 200);
+                    ctx.lineTo(width - 290, 195);
+                    ctx.moveTo(width - 280, 200);
+                    ctx.lineTo(width - 290, 205);
+                    ctx.stroke();
+                },
+                expert: {
+                    claim: 'The plant is bending towards the window because it is exhibiting phototropism - growing towards the light source to maximize photosynthesis.',
+                    evidence: '1. The plant stem is clearly bent at approximately 45 degrees towards the window\n2. All leaves are oriented facing the window where sunlight is visible\n3. The sun symbol outside the window indicates this is the primary light source\n4. The curvature of the stem shows gradual bending rather than damage',
+                    reasoning: 'This evidence supports my claim BECAUSE plants have light-sensing proteins called phototropins that detect blue light. When light comes from one direction, the plant hormone auxin accumulates on the shaded side, causing those cells to elongate more than cells on the lit side. This differential growth causes the plant to bend towards the light. THEREFORE, the plant\'s bending is an adaptive response to maximize light capture for photosynthesis, which is essential for the plant\'s energy production and survival.',
+                    rebuttal: 'While someone might argue the plant is simply growing randomly or is unhealthy, the evidence clearly shows systematic, directional growth specifically towards the light source. The healthy green color of the leaves and the consistent curvature pattern indicate this is purposeful phototropic growth, not random growth or disease.'
+                }
+            },
+            advanced: {
+                id: 'advanced',
+                title: 'The Melting Ice Mystery',
+                icon: '🧊',
+                difficulty: '⭐⭐⭐ Advanced',
+                description: 'Three identical ice cubes placed in different containers show surprising results',
+                question: 'Why are the ice cubes melting at dramatically different rates?',
+                drawEvidence: function(ctx, width, height) {
+                    // Clear canvas
+                    ctx.fillStyle = '#f5f5f5';
+                    ctx.fillRect(0, 0, width, height);
+                    
+                    // Title
+                    ctx.fillStyle = '#333';
+                    ctx.font = 'bold 24px Arial';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('Ice Melting Experiment - After 30 Minutes', width/2, 40);
+                    
+                    // Container 1: Metal Pan
+                    ctx.fillStyle = '#C0C0C0';
+                    ctx.fillRect(80, 100, 180, 180);
+                    ctx.fillStyle = '#808080';
+                    ctx.fillRect(80, 280, 180, 20);
+                    
+                    // Melted ice (water puddle)
+                    ctx.fillStyle = 'rgba(135, 206, 235, 0.6)';
+                    ctx.beginPath();
+                    ctx.ellipse(170, 250, 70, 25, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    // Tiny remaining ice
+                    ctx.fillStyle = '#E0F7FF';
+                    ctx.fillRect(155, 235, 30, 30);
+                    
+                    // Label
+                    ctx.fillStyle = '#333';
+                    ctx.font = '16px Arial';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('Metal Pan', 170, 330);
+                    ctx.font = '14px Arial';
+                    ctx.fillStyle = '#666';
+                    ctx.fillText('(Almost completely melted)', 170, 350);
+                    
+                    // Container 2: Plastic Cup
+                    ctx.fillStyle = '#4169E1';
+                    ctx.fillRect(320, 100, 180, 180);
+                    ctx.fillStyle = '#3050C0';
+                    ctx.fillRect(320, 280, 180, 20);
+                    
+                    // Partially melted ice
+                    ctx.fillStyle = 'rgba(135, 206, 235, 0.4)';
+                    ctx.fillRect(340, 220, 140, 60);
+                    
+                    ctx.fillStyle = '#E0F7FF';
+                    ctx.fillRect(365, 180, 90, 90);
+                    
+                    // Water drops
+                    ctx.fillStyle = 'rgba(135, 206, 235, 0.8)';
+                    for (let i = 0; i < 3; i++) {
+                        ctx.beginPath();
+                        ctx.arc(380 + i * 25, 265, 5, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    
+                    // Label
+                    ctx.fillStyle = '#333';
+                    ctx.font = '16px Arial';
+                    ctx.fillText('Plastic Cup', 410, 330);
+                    ctx.font = '14px Arial';
+                    ctx.fillStyle = '#666';
+                    ctx.fillText('(Partially melted)', 410, 350);
+                    
+                    // Container 3: Styrofoam Box
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.strokeStyle = '#999';
+                    ctx.lineWidth = 3;
+                    ctx.fillRect(560, 100, 180, 180);
+                    ctx.strokeRect(560, 100, 180, 180);
+                    ctx.fillStyle = '#F0F0F0';
+                    ctx.fillRect(560, 280, 180, 20);
+                    
+                    // Draw texture dots for styrofoam
+                    ctx.fillStyle = '#DDD';
+                    for (let i = 0; i < 10; i++) {
+                        for (let j = 0; j < 10; j++) {
+                            ctx.beginPath();
+                            ctx.arc(580 + i * 16, 120 + j * 16, 2, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                    }
+                    
+                    // Almost intact ice cube
+                    ctx.fillStyle = '#E0F7FF';
+                    ctx.fillRect(605, 150, 110, 110);
+                    ctx.strokeStyle = '#B0D4E3';
+                    ctx.lineWidth = 1;
+                    ctx.strokeRect(605, 150, 110, 110);
+                    
+                    // Minimal water
+                    ctx.fillStyle = 'rgba(135, 206, 235, 0.3)';
+                    ctx.fillRect(600, 260, 120, 10);
+                    
+                    // Label
+                    ctx.fillStyle = '#333';
+                    ctx.font = '16px Arial';
+                    ctx.fillText('Styrofoam Box', 650, 330);
+                    ctx.font = '14px Arial';
+                    ctx.fillStyle = '#666';
+                    ctx.fillText('(Barely melted)', 650, 350);
+                    
+                    // Temperature indicator
+                    ctx.fillStyle = '#FF6B6B';
+                    ctx.font = 'bold 16px Arial';
+                    ctx.fillText('Room Temperature: 72°F (22°C)', width/2, 400);
+                    
+                    // Time stamp
+                    ctx.fillStyle = '#666';
+                    ctx.font = '14px Arial';
+                    ctx.fillText('All ice cubes started identical in size', width/2, 420);
+                },
+                expert: {
+                    claim: 'The ice cubes are melting at different rates because the containers have different thermal conductivity properties, affecting how quickly heat transfers from the environment to the ice.',
+                    evidence: '1. The ice in the metal pan has almost completely melted into water\n2. The ice in the plastic cup is partially melted, about 50% remaining\n3. The ice in the styrofoam box is barely melted, maintaining most of its original shape\n4. All containers are in the same room temperature environment (72°F)\n5. All ice cubes started at the same size',
+                    reasoning: 'This evidence supports my claim BECAUSE different materials conduct heat at vastly different rates. Metal has high thermal conductivity (around 200 W/mK for aluminum), meaning it rapidly transfers heat from the surrounding air to the ice. Plastic has moderate thermal conductivity (around 0.2 W/mK), transferring heat much slower. Styrofoam is an excellent insulator with very low thermal conductivity (around 0.03 W/mK) due to trapped air pockets, preventing heat transfer. THEREFORE, the rate of ice melting directly corresponds to each container material\'s ability to conduct heat, with metal conducting fastest, plastic moderately, and styrofoam slowest.',
+                    rebuttal: 'While someone might argue that the containers were at different initial temperatures or the ice cubes were different sizes, the evidence clearly states all ice cubes were identical and the room temperature is uniform. The consistent pattern of melting rates matching known thermal conductivity values of these materials confirms that material properties, not environmental variations, determine the melting rate.'
+                }
+            }
+        };
+
+        // Initialize
+        function init() {
+            loadState();
+            renderCases();
+            updateProgress();
+        }
+
+        // Load saved state
+        function loadState() {
+            const saved = localStorage.getItem('cerQuestState');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    gameState = {...gameState, ...parsed};
+                } catch (e) {
+                    console.error('Failed to load saved state');
+                }
+            }
+        }
+
+        // Save state
+        function saveState() {
+            try {
+                localStorage.setItem('cerQuestState', JSON.stringify(gameState));
+            } catch (e) {
+                console.error('Failed to save state');
+            }
+        }
+
+        // Render case cards
+        function renderCases() {
+            const grid = document.getElementById('cases-grid');
+            grid.innerHTML = '';
+            
+            Object.values(cases).forEach(caseData => {
+                const card = document.createElement('div');
+                card.className = 'case-card';
+                if (gameState.completedCases.includes(caseData.id)) {
+                    card.classList.add('completed');
+                }
+                
+                card.innerHTML = `
+                    <span class="icon">${caseData.icon}</span>
+                    <h3>${caseData.title}</h3>
+                    <div class="difficulty">${caseData.difficulty}</div>
+                    <div class="description">${caseData.description}</div>
+                `;
+                
+                card.onclick = () => startCase(caseData.id);
+                grid.appendChild(card);
+            });
+        }
+
+        // Start a case
+        function startCase(caseId) {
+            const caseData = cases[caseId];
+            if (!caseData) return;
+            
+            gameState.currentCase = caseId;
+            
+            // Update UI
+            document.getElementById('case-title').textContent = caseData.title;
+            document.getElementById('case-question-text').textContent = caseData.question;
+            
+            // Draw evidence on canvas
+            const canvas = document.getElementById('evidence-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 800;
+            canvas.height = 450;
+            caseData.drawEvidence(ctx, canvas.width, canvas.height);
+            
+            // Show investigation area
+            document.getElementById('investigation').classList.add('active');
+            
+            // Clear previous inputs
+            clearInputs();
+            
+            // Load any saved draft
+            loadDraft();
+            
+            // Scroll to investigation
+            document.getElementById('investigation').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Clear all inputs
+        function clearInputs() {
+            ['claim', 'evidence', 'reasoning', 'rebuttal'].forEach(field => {
+                const input = document.getElementById(`${field}-input`);
+                input.value = '';
+                document.getElementById(`${field}-count`).textContent = '0';
+                document.getElementById(`${field}-check`).classList.remove('complete');
+            });
+        }
+
+        // Update character count
+        function updateCharCount(field) {
+            const input = document.getElementById(`${field}-input`);
+            const count = document.getElementById(`${field}-count`);
+            count.textContent = input.value.length;
+            
+            // Check completion
+            const check = document.getElementById(`${field}-check`);
+            if (input.value.length > 20) {
+                check.classList.add('complete');
+            } else {
+                check.classList.remove('complete');
+            }
+            
+            // Auto-save draft
+            saveDraft();
+        }
+
+        // Save draft to localStorage
+        function saveDraft() {
+            if (!gameState.currentCase) return;
+            
+            const draft = {
+                claim: document.getElementById('claim-input').value,
+                evidence: document.getElementById('evidence-input').value,
+                reasoning: document.getElementById('reasoning-input').value,
+                rebuttal: document.getElementById('rebuttal-input').value,
+                timestamp: Date.now()
+            };
+            
+            localStorage.setItem(`cerDraft_${gameState.currentCase}`, JSON.stringify(draft));
+        }
+
+        // Load draft from localStorage
+        function loadDraft() {
+            if (!gameState.currentCase) return;
+            
+            const saved = localStorage.getItem(`cerDraft_${gameState.currentCase}`);
+            if (saved) {
+                try {
+                    const draft = JSON.parse(saved);
+                    // Only load if draft is less than 1 hour old
+                    if (Date.now() - draft.timestamp < 3600000) {
+                        document.getElementById('claim-input').value = draft.claim || '';
+                        document.getElementById('evidence-input').value = draft.evidence || '';
+                        document.getElementById('reasoning-input').value = draft.reasoning || '';
+                        document.getElementById('rebuttal-input').value = draft.rebuttal || '';
+                        
+                        // Update char counts
+                        ['claim', 'evidence', 'reasoning', 'rebuttal'].forEach(field => {
+                            updateCharCount(field);
+                        });
+                        
+                        showToast('📝', 'Draft Restored', 'Your previous work has been loaded');
+                    }
+                } catch (e) {
+                    console.error('Failed to load draft');
+                }
+            }
+        }
+
+        // Clear draft after submission
+        function clearDraft() {
+            if (gameState.currentCase) {
+                localStorage.removeItem(`cerDraft_${gameState.currentCase}`);
+            }
+        }
+
+        // Toggle hint
+        function toggleHint(field) {
+            const hint = document.getElementById(`${field}-hint`);
+            hint.classList.toggle('show');
+        }
+
+        // Submit investigation
+        function submitInvestigation() {
+            const claim = document.getElementById('claim-input').value.trim();
+            const evidence = document.getElementById('evidence-input').value.trim();
+            const reasoning = document.getElementById('reasoning-input').value.trim();
+            const rebuttal = document.getElementById('rebuttal-input').value.trim();
+            
+            if (!claim || !evidence || !reasoning) {
+                showToast('⚠️', 'Incomplete!', 'Please complete Claim, Evidence, and Reasoning sections.');
+                return;
+            }
+            
+            // Calculate score
+            let points = 0;
+            if (claim.length > 30) points += 25;
+            if (evidence.split('\n').filter(l => l.trim()).length >= 3) points += 30;
+            if (reasoning.toLowerCase().includes('because') && reasoning.toLowerCase().includes('therefore')) points += 35;
+            if (rebuttal.length > 30) points += 25;
+            
+            const accuracy = Math.min(100, Math.floor((points / 90) * 100));
+            const xpEarned = Math.floor(points * (1 + accuracy/200));
+            
+            // Update game state
+            gameState.xp += xpEarned;
+            gameState.streak++;
+            
+            if (!gameState.completedCases.includes(gameState.currentCase)) {
+                gameState.completedCases.push(gameState.currentCase);
+            }
+            
+            // Clear draft after successful submission
+            clearDraft();
+            
+            // Show results
+            showResults(claim, evidence, reasoning, rebuttal, points, xpEarned, accuracy);
+            
+            // Update progress
+            updateProgress();
+            saveState();
+            
+            // Show achievement
+            if (accuracy >= 90) {
+                setTimeout(() => showToast('🏆', 'Excellent!', 'Outstanding investigation work!'), 500);
+            }
+            
+            // Auto-scroll to submission section
+            setTimeout(() => {
+                document.querySelector('.submission-section').scrollIntoView({ behavior: 'smooth' });
+            }, 1000);
+        }
+
+        // Show results
+        function showResults(claim, evidence, reasoning, rebuttal, points, xpEarned, accuracy) {
+            const caseData = cases[gameState.currentCase];
+            
+            // Update scores
+            document.getElementById('points').textContent = points;
+            document.getElementById('xp-earned').textContent = `+${xpEarned}`;
+            document.getElementById('accuracy').textContent = `${accuracy}%`;
+            
+            // Your answers
+            document.getElementById('your-claim').textContent = claim;
+            document.getElementById('your-evidence').textContent = evidence;
+            document.getElementById('your-reasoning').textContent = reasoning;
+            
+            if (rebuttal) {
+                document.getElementById('your-rebuttal').textContent = rebuttal;
+                document.getElementById('your-rebuttal-box').style.display = 'block';
+            } else {
+                document.getElementById('your-rebuttal-box').style.display = 'none';
+            }
+            
+            // Expert answers
+            document.getElementById('expert-claim').textContent = caseData.expert.claim;
+            document.getElementById('expert-evidence').textContent = caseData.expert.evidence;
+            document.getElementById('expert-reasoning').textContent = caseData.expert.reasoning;
+            document.getElementById('expert-rebuttal').textContent = caseData.expert.rebuttal;
+            
+            // Generate submission code and report
+            generateSubmissionReport(claim, evidence, reasoning, rebuttal, points, accuracy);
+            
+            // Show results
+            document.getElementById('results').classList.add('show');
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Generate submission report for Canvas
+        function generateSubmissionReport(claim, evidence, reasoning, rebuttal, points, accuracy) {
+            const timestamp = new Date();
+            const caseData = cases[gameState.currentCase];
+            
+            // Generate unique submission code
+            const code = `CER-${timestamp.getFullYear()}${(timestamp.getMonth()+1).toString().padStart(2,'0')}-${Math.random().toString(36).substr(2, 5).toUpperCase()}`;
+            
+            // Format submission report
+            const report = `========================================
+CER QUEST SUBMISSION REPORT
+========================================
+Submission Code: ${code}
+Date: ${timestamp.toLocaleDateString()}
+Time: ${timestamp.toLocaleTimeString()}
+Student Level: ${gameState.level}
+Total XP: ${gameState.xp}
+
+----------------------------------------
+CASE: ${caseData.title}
+Question: ${caseData.question}
+----------------------------------------
+
+STUDENT RESPONSE:
+
+[CLAIM]
+${claim}
+
+[EVIDENCE]
+${evidence}
+
+[REASONING]
+${reasoning}
+
+${rebuttal ? `[REBUTTAL]
+${rebuttal}` : '[REBUTTAL]\nNot submitted (optional)'}
+
+----------------------------------------
+SCORING:
+Points Earned: ${points}/115
+Accuracy: ${accuracy}%
+Status: ${accuracy >= 70 ? 'PROFICIENT' : 'DEVELOPING'}
+----------------------------------------
+
+This report was generated from CER Quest
+Copy and paste this entire report into
+your Canvas assignment submission.
+========================================`;
+            
+            // Update UI
+            document.getElementById('submission-code').textContent = code;
+            document.getElementById('submission-time').textContent = `Completed: ${timestamp.toLocaleString()}`;
+            document.getElementById('submission-report').textContent = report;
+            
+            // Store for copy function
+            window.currentReport = report;
+        }
+
+        // Copy report to clipboard
+        function copyToClipboard() {
+            const report = window.currentReport || document.getElementById('submission-report').textContent;
+            
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(report).then(() => {
+                    document.getElementById('copy-success').classList.add('show');
+                    setTimeout(() => {
+                        document.getElementById('copy-success').classList.remove('show');
+                    }, 3000);
+                }).catch(() => {
+                    fallbackCopy(report);
+                });
+            } else {
+                fallbackCopy(report);
+            }
+        }
+
+        // Fallback copy method
+        function fallbackCopy(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                document.getElementById('copy-success').classList.add('show');
+                setTimeout(() => {
+                    document.getElementById('copy-success').classList.remove('show');
+                }, 3000);
+            } catch (err) {
+                alert('Please select and copy the report manually');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // Download report as text file
+        function downloadReport() {
+            const report = window.currentReport || document.getElementById('submission-report').textContent;
+            const timestamp = new Date().toISOString().split('T')[0];
+            const filename = `CER_Report_${timestamp}.txt`;
+            
+            const blob = new Blob([report], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showToast('💾', 'Downloaded!', `Report saved as ${filename}`);
+        }
+
+        // Email report to self (opens email client)
+        function emailToSelf() {
+            const report = window.currentReport || document.getElementById('submission-report').textContent;
+            const subject = encodeURIComponent('CER Quest Investigation Report');
+            const body = encodeURIComponent(report);
+            const mailtoLink = `mailto:?subject=${subject}&body=${body}`;
+            window.location.href = mailtoLink;
+        }
+
+        // Update progress
+        function updateProgress() {
+            const level = Math.floor(gameState.xp / 100) + 1;
+            const progress = gameState.xp % 100;
+            
+            document.getElementById('level').textContent = level;
+            document.getElementById('xp').textContent = `${gameState.xp} XP`;
+            document.getElementById('streak').textContent = `${gameState.streak} Streak`;
+            document.getElementById('completed').textContent = `${gameState.completedCases.length}/${gameState.totalCases} Cases`;
+            
+            document.getElementById('progress-fill').style.width = `${progress}%`;
+            document.getElementById('progress-text').textContent = `${progress} / 100 XP to Next Level`;
+            
+            if (level > gameState.level) {
+                gameState.level = level;
+                showToast('⭐', 'Level Up!', `You reached Level ${level}!`);
+            }
+        }
+
+        // Retry case
+        function retryCase() {
+            clearInputs();
+            document.getElementById('results').classList.remove('show');
+            document.getElementById('investigation').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Close case
+        function closeCase() {
+            document.getElementById('investigation').classList.remove('active');
+            document.getElementById('results').classList.remove('show');
+            clearInputs();
+            renderCases();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Next case
+        function nextCase() {
+            const caseIds = Object.keys(cases);
+            const currentIndex = caseIds.indexOf(gameState.currentCase);
+            const nextId = caseIds[(currentIndex + 1) % caseIds.length];
+            
+            document.getElementById('results').classList.remove('show');
+            startCase(nextId);
+        }
+
+        // Show tutorial
+        function showTutorial() {
+            document.getElementById('tutorial-modal').classList.add('show');
+        }
+
+        // Close tutorial
+        function closeTutorial() {
+            document.getElementById('tutorial-modal').classList.remove('show');
+        }
+
+        // Show toast notification
+        function showToast(icon, title, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-icon').textContent = icon;
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+            
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Setup input listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            ['claim', 'evidence', 'reasoning', 'rebuttal'].forEach(field => {
+                const input = document.getElementById(`${field}-input`);
+                input.addEventListener('input', () => updateCharCount(field));
+            });
+            
+            // Add keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                // Ctrl/Cmd + Enter to submit
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                    const resultsShowing = document.getElementById('results').classList.contains('show');
+                    if (!resultsShowing && document.getElementById('investigation').classList.contains('active')) {
+                        submitInvestigation();
+                    }
+                }
+                
+                // Ctrl/Cmd + C in results to copy report
+                if ((e.ctrlKey || e.metaKey) && e.key === 'c') {
+                    const resultsShowing = document.getElementById('results').classList.contains('show');
+                    if (resultsShowing && !window.getSelection().toString()) {
+                        copyToClipboard();
+                    }
+                }
+            });
+            
+            init();
+        });
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('tutorial-modal');
+            if (event.target === modal) {
+                closeTutorial();
+            }
+        }
+    </script>
+</body>
+</html>
